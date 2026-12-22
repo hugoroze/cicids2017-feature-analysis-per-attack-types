@@ -1,4 +1,14 @@
-*.csv
 __pycache__/
-*.pyc
-results/
+*.py[cod]
+.venv/
+.tools/
+.ruff_cache/
+.pytest_cache/
+.ipynb_checkpoints/
+/results/
+*.csv
+!docs/tables/*.csv
+*.zip
+*.parquet
+.env
+.DS_Store
