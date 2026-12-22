@@ -3,7 +3,7 @@
 **Machine learning for intrusion detection** · Research internship at the Federal University of Uberlândia (UFU), Brazil
 
 ![Python 3.12](https://img.shields.io/badge/Python-3.12-315b7d)
-[![Reproduction tests](https://img.shields.io/badge/Tests-pytest-216972)](tests/)
+[![Tests](https://github.com/hugoroze/cicids2017-feature-analysis-per-attack-types/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/hugoroze/cicids2017-feature-analysis-per-attack-types/actions/workflows/tests.yml)
 [![License MIT](https://img.shields.io/badge/License-MIT-00766f)](LICENSE)
 
 I compared four ways of ranking network flow features on **1.8 million CIC-IDS-2017 flows**. The highest-ranked variables changed with the attack. TCP window size stood out for web attacks, while TCP flags were more informative for port scans.
@@ -64,7 +64,7 @@ ruff check src tests
 ruff format --check src tests
 ```
 
-Tests cover preprocessing, scoring, signature overlap and figure generation. They also reconstruct the study matrix from the published consensus scores. No raw traffic is required. To run these checks on GitHub Actions, copy the [workflow template](docs/ci/tests.yml) to `.github/workflows/tests.yml`.
+The [test suite](tests/) covers preprocessing, scoring, signature overlap and figure generation. It also reconstructs the study matrix from the published consensus scores without raw traffic. [GitHub Actions](.github/workflows/tests.yml) runs these checks on every push and pull request.
 
 ## Research context and credits
 
