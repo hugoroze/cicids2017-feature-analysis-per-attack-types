@@ -49,16 +49,31 @@ def analyze(
     if not scores:
         raise ValueError("No mixed-class windows with at least 10 flows to analyze.")
 
-    tables = {}
-    for method in (*METHODS, "consensus"):
+    for method in (*METHODS, "signed_consensus"):
         table = pd.DataFrame({key: value[method] for key, value in scores.items()})
         table.to_csv(directory / f"scores_{method}.csv")
-        tables[method] = table
-    aggregate = pd.DataFrame({method: tables[method].mean(axis=1) for method in METHODS})
-    aggregate.to_csv(directory / "feature_importances_aggregated_all.csv")
-    ranking = signatures(tables["consensus"], pd.Series(labels), top_k)
-    ranking.to_csv(directory / "signatures.csv", index=False)
-    jaccard_matrix(ranking).to_csv(directory / "jaccard_matrix.csv")
     pd.Series(labels, name="attack").to_csv(
         directory / "dominant_attacks.csv", index_label="window"
     )
+    summarize(directory, top_k)
+
+
+def summarize(directory: Path, top_k: int = 20) -> None:
+    """Rebuild the study and signed-permutation comparison from the window scores."""
+
+    def read_scores(method: str) -> pd.DataFrame:
+        return pd.read_csv(
+            directory / f"scores_{method}.csv", index_col=0, float_precision="round_trip"
+        )
+
+    labels = pd.read_csv(directory / "dominant_attacks.csv", index_col=0)["attack"]
+    tables = {name: read_scores(name) for name in METHODS}
+    aggregate = pd.DataFrame({method: table.mean(axis=1) for method, table in tables.items()})
+    aggregate.to_csv(directory / "feature_importances_aggregated_all.csv")
+    consensus = sum(tables.values())
+    consensus.to_csv(directory / "scores_consensus.csv")
+    ranking = signatures(consensus, labels, top_k)
+    ranking.to_csv(directory / "signatures.csv", index=False)
+    jaccard_matrix(ranking).to_csv(directory / "jaccard_matrix.csv")
+    signed = signatures(read_scores("signed_consensus"), labels, top_k)
+    jaccard_matrix(signed).to_csv(directory / "jaccard_signed_permutation.csv")

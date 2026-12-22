@@ -39,13 +39,14 @@ def score_window(x: pd.DataFrame, y: pd.Series, jobs: int) -> pd.DataFrame:
         warnings.filterwarnings("ignore", message="Features .* are constant", category=UserWarning)
         anova, _ = f_classif(x, y)
     mutual_info = mutual_info_classif(x, y, n_neighbors=3, random_state=SEED, n_jobs=jobs)
-    raw = (forest.feature_importances_, permutation, anova, mutual_info)
+    # The report combined the four displayed rankings, clipping negative
+    # accuracy drops before scaling. Retain the signed variant for comparison.
+    raw = (forest.feature_importances_, permutation.clip(min=0), anova, mutual_info)
     scores = pd.DataFrame(
         {name: normalize(values) for name, values in zip(METHODS, raw, strict=True)},
         index=x.columns,
     )
-    # The study used signed permutation drops in the consensus, but displayed
-    # only positive drops in the standalone permutation chart.
-    scores["consensus"] = scores.sum(axis=1)
-    scores["permutation"] = normalize(permutation.clip(min=0))
+    scores["signed_consensus"] = (
+        scores["randomforest"] + normalize(permutation) + scores["anova"] + scores["mutual_info"]
+    )
     return scores

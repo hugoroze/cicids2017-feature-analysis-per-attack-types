@@ -1,0 +1,37 @@
+window,attack
+win_1,FTP-Patator
+win_2,FTP-Patator
+win_3,SSH-Patator
+win_4,SSH-Patator
+win_5,SSH-Patator
+win_6,SSH-Patator
+win_7,SSH-Patator
+win_8,DoS slowloris
+win_9,DoS Hulk
+win_10,DoS Hulk
+win_11,DoS Hulk
+win_12,DoS Hulk
+win_13,DoS Hulk
+win_14,DoS GoldenEye
+win_15,DoS GoldenEye
+win_16,DoS GoldenEye
+win_17,DoS GoldenEye
+win_18,DoS GoldenEye
+win_19,Web Attack - Brute Force
+win_20,Web Attack - XSS
+win_21,Infiltration
+win_22,Infiltration
+win_23,Infiltration
+win_24,Infiltration
+win_25,Bot
+win_26,Bot
+win_27,Bot
+win_28,Bot
+win_29,PortScan
+win_30,PortScan
+win_31,PortScan
+win_32,PortScan
+win_33,DDoS
+win_34,DDoS
+win_35,DDoS
+win_36,DDoS
